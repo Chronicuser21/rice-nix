@@ -1,0 +1,33 @@
+[package]
+name = "rice-nix"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "rice-nix"
+path = "src/main.rs"
+
+[lib]
+name = "rice_nix"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+indexmap = { version = "2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+time = { version = "0.3", features = ["formatting", "macros", "serde-human-readable"] }
+xdg = "3"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev]
+opt-level = 0
+
+[profile.release]
+opt-level = 3
+lto = "thin"

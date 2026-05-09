@@ -1,0 +1,87 @@
+# rice-nix catalog — Nix-native rice community database
+# Add your rice here and open a PR!
+#
+# Fields:
+#   display_name   — shown in the TUI
+#   creator_name   — your GitHub handle
+#   repo           — git URL with the rice dotfiles
+#   commit         — git ref (branch/tag/SHA) to pin
+#   symlink_src    — path inside clone that holds the config (relative, no leading /)
+#   symlink_dst    — destination under ~/.config (must start with ~/)
+#   packages       — nixpkgs attribute paths to install on full install
+#   preview_packages — lighter deps for preview-only mode (optional)
+#   flake          — full flake#output ref if the rice ships as a flake (optional)
+#   activate_cmd   — override launch command, as YAML array (optional)
+
+rices:
+  dms:
+    display_name: "DankMaterialShell"
+    creator_name: "AvengeMedia"
+    repo: "https://github.com/AvengeMedia/DankMaterialShell"
+    commit: "c6ed64b24e414cd4b9588b645a6345b15fa697f4"
+    symlink_src: "quickshell"
+    symlink_dst: "~/.config/quickshell/dms"
+
+  noctalia:
+    display_name: "Noctalia"
+    creator_name: "noctalia-dev"
+    repo: "https://github.com/noctalia-dev/noctalia-shell"
+    commit: "d7b68652e79bce5813dc4fea7e51636a5da3e1b7"
+    symlink_src: "."
+    symlink_dst: "~/.config/quickshell/noctalia"
+    packages:
+      - nixpkgs#wl-clipboard
+      - nixpkgs#wtype
+      - nixpkgs#cliphist
+      - nixpkgs#wlsunset
+
+  caelestia:
+    display_name: "Caelestia"
+    creator_name: "soramenew"
+    repo: "https://github.com/caelestia-dots/shell"
+    commit: "stable"
+    symlink_src: "."
+    symlink_dst: "~/.config/quickshell/caelestia"
+    packages:
+      - quickshell
+      - nixpkgs#waybar
+      - nixpkgs#wofi
+
+  linux-retroism:
+    display_name: "linux-retroism"
+    creator_name: "diinki"
+    repo: "https://github.com/diinki/linux-retroism"
+    commit: "255eb6a7b5a0d26413eea8dc5f47e8d67bb4b1ff"
+    symlink_src: "configs/quickshell"
+    symlink_dst: "~/.config/quickshell/linux-retroism"
+
+  zephyr:
+    display_name: "Zephyr"
+    creator_name: "flickowoa"
+    repo: "https://github.com/flickowoa/dotfiles"
+    commit: "92a33e776a844070bab67cd4a4a1a688b3ea6730"
+    symlink_src: "quickshell"
+    symlink_dst: "~/.config/quickshell/zephyr"
+
+  whisker:
+    display_name: "Whisker"
+    creator_name: "corecathx"
+    repo: "https://github.com/corecathx/whisker"
+    commit: "ab1edb84b7b8cf1c0514d12f1c639f8c863e3900"
+    symlink_src: "."
+    symlink_dst: "~/.config/quickshell/whisker"
+    packages:
+      - nixpkgs#wl-clipboard
+      - nixpkgs#ffmpeg
+      - nixpkgs#wayland
+      - nixpkgs#pipewire
+
+  nandoroid:
+    display_name: "Nandoroid"
+    creator_name: "na-ive"
+    repo: "https://github.com/na-ive/nandoroid-shell"
+    commit: "c24bda36581fe7a34c692f2798a9296dcfca6f93"
+    symlink_src: "dotfiles/.config/quickshell/nandoroid"
+    symlink_dst: "~/.config/quickshell/nandoroid"
+    preview_packages:
+      - nixpkgs#fontconfig
